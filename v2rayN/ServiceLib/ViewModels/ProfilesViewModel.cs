@@ -503,6 +503,16 @@ public partial class ProfilesViewModel : MyReactiveObject
             var addGroupServerViewModel = new AddGroupServerViewModel(item);
             ret = await AppManager.Instance.WindowDialog.ShowDialogAsync(addGroupServerViewModel);
         }
+        // PattN-Proton: an OpenVPN profile opens its own editor, in the Windows app
+        else if (eConfigType == EConfigType.OpenVPN)
+        {
+            if (!OpenVpnChainManager.Instance.EditorAvailable)
+            {
+                NoticeManager.Instance.Enqueue(ResUI.MsgOpenVpnWindowsOnly);
+                return;
+            }
+            ret = await AppManager.Instance.WindowDialog.ShowDialogAsync(new AddServerOpenVpnViewModel(item));
+        }
         // PattN: an Aether profile opens its own editor (design 3.1)
         else if (eConfigType == EConfigType.Aether)
         {

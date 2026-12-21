@@ -53,6 +53,9 @@ public partial class MainWindow
             this.BindCommand(ViewModel, vm => vm.AddAetherServerCmd, v => v.menuAddAetherServer).DisposeWith(disposables);
             // PattN: the WARP keys window (design 3.4)
             this.BindCommand(ViewModel, vm => vm.AetherKeysCmd, v => v.menuAetherKeys).DisposeWith(disposables);
+            // PattN-Proton: OpenVPN profiles chained through Aether
+            this.BindCommand(ViewModel, vm => vm.AddOpenVpnServerCmd, v => v.menuAddOpenVpnServer).DisposeWith(disposables);
+            this.BindCommand(ViewModel, vm => vm.ImportOpenVpnFilesCmd, v => v.menuImportOpenVpnFiles).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.AddCustomServerCmd, v => v.menuAddCustomServer).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.AddCustomOutboundServerCmd, v => v.menuAddCustomOutboundServer).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.AddPolicyGroupServerCmd, v => v.menuAddPolicyGroupServer).DisposeWith(disposables);
@@ -123,6 +126,17 @@ public partial class MainWindow
                     return;
                 }
                 interaction.SetOutput(fileName);
+            }).DisposeWith(disposables);
+
+            // PattN-Proton: the .ovpn files to import, several at once
+            ViewModel.BrowseOvpnFilesInteraction.RegisterHandler(interaction =>
+            {
+                var dialog = new Microsoft.Win32.OpenFileDialog
+                {
+                    Multiselect = true,
+                    Filter = "OpenVPN|*.ovpn;*.conf|All|*.*",
+                };
+                interaction.SetOutput(dialog.ShowDialog() == true ? dialog.FileNames : null);
             }).DisposeWith(disposables);
 
             ViewModel.ShowHideWindowInteraction.RegisterHandler(interaction =>

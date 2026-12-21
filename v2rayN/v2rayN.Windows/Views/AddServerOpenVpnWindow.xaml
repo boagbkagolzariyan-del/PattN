@@ -1,0 +1,220 @@
+<base:WindowBase
+    x:Class="v2rayN.Views.AddServerOpenVpnWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="clr-namespace:v2rayN.Base"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.TbOpenVpnTitle}"
+    Width="820"
+    Height="760"
+    AutomationProperties.AutomationId="AddServerOpenVpnWindow"
+    x:TypeArguments="vms:AddServerOpenVpnViewModel"
+    ShowInTaskbar="False"
+    Style="{StaticResource WindowGlobal}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <!--  PattN-Proton: the editor of an OpenVPN profile chained through Aether  -->
+    <DockPanel Margin="{StaticResource Margin8}">
+        <StackPanel
+            Margin="{StaticResource Margin4}"
+            HorizontalAlignment="Center"
+            DockPanel.Dock="Bottom"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnSave"
+                MinWidth="100"
+                Content="{x:Static resx:ResUI.TbConfirm}"
+                IsDefault="True"
+                Style="{StaticResource DefButton}" />
+            <Button
+                x:Name="btnCancel"
+                MinWidth="100"
+                Margin="{StaticResource MarginLeftRight8}"
+                Content="{x:Static resx:ResUI.TbCancel}"
+                IsCancel="true"
+                Style="{StaticResource DefButton}" />
+        </StackPanel>
+        <ScrollViewer
+            materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    x:Name="lblTitle"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Margin="{StaticResource Margin4}"
+                    Style="{StaticResource ModuleTitle}"
+                    Text="{x:Static resx:ResUI.TbOpenVpnTitle}" />
+
+                <TextBlock
+                    x:Name="lblRemarks"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ToolbarTextBlock}"
+                    Text="{x:Static resx:ResUI.TbRemarks}" />
+                <TextBox
+                    x:Name="txtRemarks"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="{x:Static resx:ResUI.TbRemarks}"
+                    Style="{StaticResource MyOutlinedTextBox}" />
+
+                <TextBlock
+                    x:Name="lblUpstream"
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ToolbarTextBlock}"
+                    Text="{x:Static resx:ResUI.TbOpenVpnUpstream}" />
+                <ComboBox
+                    x:Name="cmbUpstream"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Margin="{StaticResource Margin4}"
+                    AutomationProperties.Name="{x:Static resx:ResUI.TbOpenVpnUpstream}"
+                    MaxDropDownHeight="600"
+                    Style="{StaticResource MyOutlinedTextComboBox}" />
+                <TextBlock
+                    x:Name="lblUpstreamTip"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="2"
+                    Margin="{StaticResource Margin4}"
+                    Style="{StaticResource ToolbarTextBlock}"
+                    Text="{x:Static resx:ResUI.TbOpenVpnUpstreamTip}"
+                    TextWrapping="Wrap" />
+
+                <TextBlock
+                    x:Name="lblUsername"
+                    Grid.Row="4"
+                    Grid.Column="0"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ToolbarTextBlock}"
+                    Text="{x:Static resx:ResUI.TbOpenVpnUsername}" />
+                <TextBox
+                    x:Name="txtUsername"
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="{x:Static resx:ResUI.TbOpenVpnUsername}"
+                    Style="{StaticResource MyOutlinedTextBox}" />
+
+                <TextBlock
+                    x:Name="lblPassword"
+                    Grid.Row="5"
+                    Grid.Column="0"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ToolbarTextBlock}"
+                    Text="{x:Static resx:ResUI.TbOpenVpnPassword}" />
+                <PasswordBox
+                    x:Name="txtPassword"
+                    Grid.Row="5"
+                    Grid.Column="1"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="{x:Static resx:ResUI.TbOpenVpnPassword}"
+                    FontSize="{DynamicResource StdFontSize}"
+                    Padding="{StaticResource OutlinedTextBoxDefaultPadding}"
+                    Style="{StaticResource MaterialDesignOutlinedPasswordBox}" />
+                <TextBlock
+                    x:Name="lblCredentialsTip"
+                    Grid.Row="6"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="2"
+                    Margin="{StaticResource Margin4}"
+                    Style="{StaticResource ToolbarTextBlock}"
+                    Text="{x:Static resx:ResUI.TbOpenVpnCredentialsTip}"
+                    TextWrapping="Wrap" />
+
+                <TextBlock
+                    x:Name="lblConfig"
+                    Grid.Row="7"
+                    Grid.Column="0"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Top"
+                    Style="{StaticResource ToolbarTextBlock}"
+                    Text="{x:Static resx:ResUI.TbOpenVpnConfig}" />
+                <TextBox
+                    x:Name="txtOvpn"
+                    Grid.Row="7"
+                    Grid.Column="1"
+                    Height="230"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Top"
+                    AcceptsReturn="True"
+                    AutomationProperties.Name="{x:Static resx:ResUI.TbOpenVpnConfig}"
+                    FlowDirection="LeftToRight"
+                    FontFamily="Consolas"
+                    HorizontalScrollBarVisibility="Auto"
+                    Style="{StaticResource MyOutlinedTextBox}"
+                    TextWrapping="NoWrap"
+                    VerticalContentAlignment="Top"
+                    VerticalScrollBarVisibility="Auto" />
+                <Button
+                    x:Name="btnBrowse"
+                    Grid.Row="7"
+                    Grid.Column="2"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Top"
+                    Content="{x:Static resx:ResUI.TbOpenVpnBrowse}"
+                    Style="{StaticResource DefButton}" />
+
+                <Separator
+                    Grid.Row="8"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Margin="0,2"
+                    Style="{DynamicResource MaterialDesignSeparator}" />
+
+                <TextBlock
+                    x:Name="txtOpenVpnStatus"
+                    Grid.Row="9"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ToolbarTextBlock}"
+                    TextWrapping="Wrap" />
+                <Button
+                    x:Name="btnInstall"
+                    Grid.Row="9"
+                    Grid.Column="2"
+                    Margin="{StaticResource Margin4}"
+                    Content="{x:Static resx:ResUI.TbOpenVpnInstall}"
+                    Style="{StaticResource DefButton}" />
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</base:WindowBase>

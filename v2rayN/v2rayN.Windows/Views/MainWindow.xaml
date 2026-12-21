@@ -46,7 +46,10 @@
                         KeyboardNavigation.TabNavigation="Continue"
                         Style="{StaticResource MaterialDesignToolBar}">
                         <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
-                            <MenuItem Padding="{StaticResource MarginLeftRight8}" AutomationProperties.Name="{x:Static resx:ResUI.menuServers}">
+                            <MenuItem
+                                Padding="{StaticResource MarginLeftRight8}"
+                                AutomationProperties.AutomationId="menuServers"
+                                AutomationProperties.Name="{x:Static resx:ResUI.menuServers}">
                                 <MenuItem.Header>
                                     <StackPanel Orientation="Horizontal">
                                         <materialDesign:PackIcon
@@ -148,6 +151,16 @@
                                     x:Name="menuAetherKeys"
                                     Height="{StaticResource MenuItemHeight}"
                                     Header="{x:Static resx:ResUI.TbAetherRenewKey}" />
+                                <!--  PattN-Proton: OpenVPN profiles (Proton VPN) chained through Aether  -->
+                                <Separator Margin="-40,5" />
+                                <MenuItem
+                                    x:Name="menuAddOpenVpnServer"
+                                    Height="{StaticResource MenuItemHeight}"
+                                    Header="{x:Static resx:ResUI.menuAddOpenVpnServer}" />
+                                <MenuItem
+                                    x:Name="menuImportOpenVpnFiles"
+                                    Height="{StaticResource MenuItemHeight}"
+                                    Header="{x:Static resx:ResUI.menuImportOpenVpnFiles}" />
                             </MenuItem>
                         </Menu>
                         <Separator />

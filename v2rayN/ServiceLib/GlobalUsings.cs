@@ -39,6 +39,7 @@ global using ServiceLib.Models.Configs;
 global using ServiceLib.Models.CoreConfigs;
 global using ServiceLib.Models.Dto;
 global using ServiceLib.Models.Entities;
+global using ServiceLib.OpenVpn; // PattN-Proton: OpenVPN profiles chained through Aether
 global using ServiceLib.Resx;
 global using ServiceLib.Services;
 global using ServiceLib.Services.CoreConfig;

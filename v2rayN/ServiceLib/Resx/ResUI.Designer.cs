@@ -8189,5 +8189,383 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("XdriveService", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   PattN-Proton: Add OpenVPN profile (Proton, chained via Aether)
+        /// </summary>
+        public static string menuAddOpenVpnServer {
+            get {
+                return ResourceManager.GetString("menuAddOpenVpnServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Import OpenVPN .ovpn file(s)...
+        /// </summary>
+        public static string menuImportOpenVpnFiles {
+            get {
+                return ResourceManager.GetString("menuImportOpenVpnFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN profile (chained through Aether)
+        /// </summary>
+        public static string TbOpenVpnTitle {
+            get {
+                return ResourceManager.GetString("TbOpenVpnTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN config (.ovpn)
+        /// </summary>
+        public static string TbOpenVpnConfig {
+            get {
+                return ResourceManager.GetString("TbOpenVpnConfig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN username
+        /// </summary>
+        public static string TbOpenVpnUsername {
+            get {
+                return ResourceManager.GetString("TbOpenVpnUsername", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN password
+        /// </summary>
+        public static string TbOpenVpnPassword {
+            get {
+                return ResourceManager.GetString("TbOpenVpnPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: For Proton VPN use the OpenVPN / IKEv2 username and password from account.proton
+        /// </summary>
+        public static string TbOpenVpnCredentialsTip {
+            get {
+                return ResourceManager.GetString("TbOpenVpnCredentialsTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Chain via (upstream)
+        /// </summary>
+        public static string TbOpenVpnUpstream {
+            get {
+                return ResourceManager.GetString("TbOpenVpnUpstream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Automatic: the best Aether profile
+        /// </summary>
+        public static string TbOpenVpnUpstreamAuto {
+            get {
+                return ResourceManager.GetString("TbOpenVpnUpstreamAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Direct (no Aether, for testing)
+        /// </summary>
+        public static string TbOpenVpnUpstreamDirect {
+            get {
+                return ResourceManager.GetString("TbOpenVpnUpstreamDirect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Path: PC → Aether (WARP / MASQUE) → OpenVPN over TCP → internet. UDP configs are
+        /// </summary>
+        public static string TbOpenVpnUpstreamTip {
+            get {
+                return ResourceManager.GetString("TbOpenVpnUpstreamTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Load .ovpn file...
+        /// </summary>
+        public static string TbOpenVpnBrowse {
+            get {
+                return ResourceManager.GetString("TbOpenVpnBrowse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Install OpenVPN
+        /// </summary>
+        public static string TbOpenVpnInstall {
+            get {
+                return ResourceManager.GetString("TbOpenVpnInstall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN found: {0}
+        /// </summary>
+        public static string TbOpenVpnStatusFound {
+            get {
+                return ResourceManager.GetString("TbOpenVpnStatusFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN is not installed. Click &quot;Install OpenVPN&quot; to install the bundled OpenVPN
+        /// </summary>
+        public static string TbOpenVpnStatusMissing {
+            get {
+                return ResourceManager.GetString("TbOpenVpnStatusMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN is not installed and no installer is bundled. Install OpenVPN 2.6 or new
+        /// </summary>
+        public static string TbOpenVpnStatusNoMsi {
+            get {
+                return ResourceManager.GetString("TbOpenVpnStatusNoMsi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN is not installed. Open the OpenVPN profile and click &quot;Install OpenVPN&quot;.
+        /// </summary>
+        public static string MsgOpenVpnNotInstalled {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnNotInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Enter the OpenVPN username and password in the OpenVPN profile (from account.pro
+        /// </summary>
+        public static string MsgOpenVpnNoCredentials {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnNoCredentials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: The OpenVPN profile has no .ovpn config.
+        /// </summary>
+        public static string MsgOpenVpnNoConfig {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnNoConfig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: This is not an OpenVPN client profile (it has no &#x27;remote&#x27; line).
+        /// </summary>
+        public static string MsgOpenVpnInvalidConfig {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnInvalidConfig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Warning: the .ovpn profile is UDP-only; it was switched to TCP port 443 on the s
+        /// </summary>
+        public static string MsgOpenVpnUdpToTcp {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnUdpToTcp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN starting: servers {0}, through {1}
+        /// </summary>
+        public static string MsgOpenVpnStarting {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnStarting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN: authentication failed (AUTH_FAILED). Check the OpenVPN / IKEv2 username
+        /// </summary>
+        public static string MsgOpenVpnAuthFailed {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnAuthFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN did not connect within 2 minutes; see the log above.
+        /// </summary>
+        public static string MsgOpenVpnTimeout {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN exited before connecting; see the log above.
+        /// </summary>
+        public static string MsgOpenVpnExited {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnExited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN connected. Exit IP: {0}
+        /// </summary>
+        public static string MsgOpenVpnConnected {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN connected (the exit IP could not be read).
+        /// </summary>
+        public static string MsgOpenVpnConnectedNoIp {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnConnectedNoIp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN stopped unexpectedly.
+        /// </summary>
+        public static string MsgOpenVpnDropped {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnDropped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN stopped.
+        /// </summary>
+        public static string MsgOpenVpnStopped {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: An OpenVPN profile changes the system&#x27;s routes, so PattN must run as administrat
+        /// </summary>
+        public static string MsgOpenVpnNeedsAdmin {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnNeedsAdmin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: An OpenVPN profile needs PattN to run as administrator. Use &quot;Restart as administ
+        /// </summary>
+        public static string MsgOpenVpnNeedsAdminNoUi {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnNeedsAdminNoUi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN is not installed. Install the bundled OpenVPN ({0}) with its TAP driver 
+        /// </summary>
+        public static string MsgOpenVpnInstallAsk {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnInstallAsk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN install failed (msiexec code {0}).
+        /// </summary>
+        public static string MsgOpenVpnInstallFailed {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnInstallFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN installed: {0}
+        /// </summary>
+        public static string MsgOpenVpnInstalled {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: TUN mode was turned off: an OpenVPN profile tunnels the whole system itself, and
+        /// </summary>
+        public static string MsgOpenVpnTunOff {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnTunOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: There is no Aether profile to chain through. Add an Aether profile, or choose &quot;D
+        /// </summary>
+        public static string MsgOpenVpnNoAether {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnNoAether", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: The Aether profile &quot;{0}&quot; did not connect, so OpenVPN was not started.
+        /// </summary>
+        public static string MsgOpenVpnAetherFailed {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnAetherFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Chaining OpenVPN through the Aether profile &quot;{0}&quot; (local SOCKS 127.0.0.1:{1})
+        /// </summary>
+        public static string MsgOpenVpnChainVia {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnChainVia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: Starting the Aether profile &quot;{0}&quot; for the OpenVPN chain...
+        /// </summary>
+        public static string MsgOpenVpnStartingAether {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnStartingAether", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: The system proxy is not set while an OpenVPN profile runs: OpenVPN already carri
+        /// </summary>
+        public static string MsgOpenVpnSysProxyOff {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnSysProxyOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: {0} OpenVPN profile(s) imported. Open each one to enter the OpenVPN username and
+        /// </summary>
+        public static string MsgOpenVpnImported {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnImported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   PattN-Proton: OpenVPN profiles are supported in the Windows build of PattN only.
+        /// </summary>
+        public static string MsgOpenVpnWindowsOnly {
+            get {
+                return ResourceManager.GetString("MsgOpenVpnWindowsOnly", resourceCulture);
+            }
+        }
     }
 }

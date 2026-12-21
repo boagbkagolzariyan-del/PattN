@@ -2826,4 +2826,130 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="TbRuleFieldOutboundTag" xml:space="preserve">
     <value>تگ خروجی</value>
   </data>
+  <data name="menuAddOpenVpnServer" xml:space="preserve">
+    <value>افزودن پروفایل OpenVPN (پروتون، زنجیره از طریق Aether)</value>
+  </data>
+  <data name="menuImportOpenVpnFiles" xml:space="preserve">
+    <value>وارد کردن فایل‌(های) ‎.ovpn‎ اوپن‌وی‌پی‌ان...</value>
+  </data>
+  <data name="TbOpenVpnTitle" xml:space="preserve">
+    <value>پروفایل OpenVPN (زنجیره از طریق Aether)</value>
+  </data>
+  <data name="TbOpenVpnConfig" xml:space="preserve">
+    <value>پیکربندی OpenVPN (‎.ovpn‎)</value>
+  </data>
+  <data name="TbOpenVpnUsername" xml:space="preserve">
+    <value>نام کاربری OpenVPN</value>
+  </data>
+  <data name="TbOpenVpnPassword" xml:space="preserve">
+    <value>رمز عبور OpenVPN</value>
+  </data>
+  <data name="TbOpenVpnCredentialsTip" xml:space="preserve">
+    <value>برای Proton VPN نام کاربری و رمز «OpenVPN / IKEv2» را از account.protonvpn.com (بخش Account → OpenVPN / IKEv2 username) وارد کنید، نه رمز ورود حساب پروتون. رمز به‌صورت رمزنگاری‌شده برای همین کاربر ویندوز (DPAPI) ذخیره می‌شود.</value>
+  </data>
+  <data name="TbOpenVpnUpstream" xml:space="preserve">
+    <value>زنجیره از طریق (بالادست)</value>
+  </data>
+  <data name="TbOpenVpnUpstreamAuto" xml:space="preserve">
+    <value>خودکار: بهترین پروفایل Aether</value>
+  </data>
+  <data name="TbOpenVpnUpstreamDirect" xml:space="preserve">
+    <value>مستقیم (بدون Aether، برای آزمایش)</value>
+  </data>
+  <data name="TbOpenVpnUpstreamTip" xml:space="preserve">
+    <value>مسیر: رایانه ← Aether (WARP / MASQUE) ← OpenVPN روی TCP ← اینترنت. پیکربندی‌های UDP خودکار به TCP پورت 443 تغییر می‌کنند. OpenVPN کل سیستم را تونل می‌کند و PattN باید با دسترسی مدیر (Administrator) اجرا شود.</value>
+  </data>
+  <data name="TbOpenVpnBrowse" xml:space="preserve">
+    <value>بارگذاری فایل ‎.ovpn‎...</value>
+  </data>
+  <data name="TbOpenVpnInstall" xml:space="preserve">
+    <value>نصب OpenVPN</value>
+  </data>
+  <data name="TbOpenVpnStatusFound" xml:space="preserve">
+    <value>OpenVPN پیدا شد: {0}</value>
+  </data>
+  <data name="TbOpenVpnStatusMissing" xml:space="preserve">
+    <value>OpenVPN نصب نیست. برای نصب نسخهٔ همراه برنامه (همراه درایور TAP) روی «نصب OpenVPN» بزنید؛ ویندوز اجازهٔ مدیر را می‌پرسد.</value>
+  </data>
+  <data name="TbOpenVpnStatusNoMsi" xml:space="preserve">
+    <value>OpenVPN نصب نیست و نصب‌کننده‌ای همراه برنامه نیست. OpenVPN نسخهٔ 2.6 یا جدیدتر را از openvpn.net نصب کنید.</value>
+  </data>
+  <data name="MsgOpenVpnNotInstalled" xml:space="preserve">
+    <value>OpenVPN نصب نیست. پروفایل OpenVPN را باز کنید و «نصب OpenVPN» را بزنید.</value>
+  </data>
+  <data name="MsgOpenVpnNoCredentials" xml:space="preserve">
+    <value>نام کاربری و رمز OpenVPN را در پروفایل OpenVPN وارد کنید (از account.protonvpn.com).</value>
+  </data>
+  <data name="MsgOpenVpnNoConfig" xml:space="preserve">
+    <value>پروفایل OpenVPN پیکربندی ‎.ovpn‎ ندارد.</value>
+  </data>
+  <data name="MsgOpenVpnInvalidConfig" xml:space="preserve">
+    <value>این یک پروفایل کلاینت OpenVPN نیست (خط 'remote' ندارد).</value>
+  </data>
+  <data name="MsgOpenVpnUdpToTcp" xml:space="preserve">
+    <value>هشدار: پروفایل ‎.ovpn‎ فقط UDP است؛ به TCP پورت 443 روی همان سرورها تغییر داده شد (سرورهای پروتون آن را می‌پذیرند). زنجیره از طریق Aether فقط TCP را حمل می‌کند.</value>
+  </data>
+  <data name="MsgOpenVpnStarting" xml:space="preserve">
+    <value>OpenVPN در حال شروع: سرورها {0}، از طریق {1}</value>
+  </data>
+  <data name="MsgOpenVpnAuthFailed" xml:space="preserve">
+    <value>OpenVPN: احراز هویت ناموفق بود (AUTH_FAILED). نام کاربری و رمز OpenVPN / IKEv2 را از account.protonvpn.com بررسی کنید.</value>
+  </data>
+  <data name="MsgOpenVpnTimeout" xml:space="preserve">
+    <value>OpenVPN در ۲ دقیقه وصل نشد؛ گزارش بالا را ببینید.</value>
+  </data>
+  <data name="MsgOpenVpnExited" xml:space="preserve">
+    <value>OpenVPN پیش از اتصال بسته شد؛ گزارش بالا را ببینید.</value>
+  </data>
+  <data name="MsgOpenVpnConnected" xml:space="preserve">
+    <value>OpenVPN وصل شد. IP خروجی: {0}</value>
+  </data>
+  <data name="MsgOpenVpnConnectedNoIp" xml:space="preserve">
+    <value>OpenVPN وصل شد (IP خروجی خوانده نشد).</value>
+  </data>
+  <data name="MsgOpenVpnDropped" xml:space="preserve">
+    <value>OpenVPN به‌طور غیرمنتظره متوقف شد.</value>
+  </data>
+  <data name="MsgOpenVpnStopped" xml:space="preserve">
+    <value>OpenVPN متوقف شد.</value>
+  </data>
+  <data name="MsgOpenVpnNeedsAdmin" xml:space="preserve">
+    <value>پروفایل OpenVPN مسیرهای شبکهٔ سیستم را تغییر می‌دهد، پس PattN باید با دسترسی مدیر اجرا شود. اکنون PattN با دسترسی مدیر دوباره اجرا شود؟</value>
+  </data>
+  <data name="MsgOpenVpnNeedsAdminNoUi" xml:space="preserve">
+    <value>پروفایل OpenVPN نیاز دارد PattN با دسترسی مدیر اجرا شود. از «اجرای مجدد به‌عنوان مدیر» استفاده کنید.</value>
+  </data>
+  <data name="MsgOpenVpnInstallAsk" xml:space="preserve">
+    <value>OpenVPN نصب نیست. نسخهٔ همراه برنامه ({0}) همراه درایور TAP اکنون نصب شود؟</value>
+  </data>
+  <data name="MsgOpenVpnInstallFailed" xml:space="preserve">
+    <value>نصب OpenVPN ناموفق بود (کد msiexec: {0}).</value>
+  </data>
+  <data name="MsgOpenVpnInstalled" xml:space="preserve">
+    <value>OpenVPN نصب شد: {0}</value>
+  </data>
+  <data name="MsgOpenVpnTunOff" xml:space="preserve">
+    <value>حالت TUN خاموش شد: پروفایل OpenVPN خودش کل سیستم را تونل می‌کند و این دو با هم اجرا نمی‌شوند.</value>
+  </data>
+  <data name="MsgOpenVpnNoAether" xml:space="preserve">
+    <value>هیچ پروفایل Aether برای زنجیره وجود ندارد. یک پروفایل Aether اضافه کنید یا در پروفایل OpenVPN گزینهٔ «مستقیم» را انتخاب کنید.</value>
+  </data>
+  <data name="MsgOpenVpnAetherFailed" xml:space="preserve">
+    <value>پروفایل Aether «{0}» وصل نشد، پس OpenVPN شروع نشد.</value>
+  </data>
+  <data name="MsgOpenVpnChainVia" xml:space="preserve">
+    <value>زنجیرهٔ OpenVPN از طریق پروفایل Aether «{0}» (SOCKS محلی 127.0.0.1:{1})</value>
+  </data>
+  <data name="MsgOpenVpnStartingAether" xml:space="preserve">
+    <value>در حال شروع پروفایل Aether «{0}» برای زنجیرهٔ OpenVPN...</value>
+  </data>
+  <data name="MsgOpenVpnSysProxyOff" xml:space="preserve">
+    <value>تا وقتی پروفایل OpenVPN فعال است پروکسی سیستم تنظیم نمی‌شود: OpenVPN خودش همهٔ ترافیک را حمل می‌کند.</value>
+  </data>
+  <data name="MsgOpenVpnImported" xml:space="preserve">
+    <value>{0} پروفایل OpenVPN وارد شد. هر کدام را باز کنید و نام کاربری و رمز OpenVPN را وارد کنید.</value>
+  </data>
+  <data name="MsgOpenVpnWindowsOnly" xml:space="preserve">
+    <value>پروفایل‌های OpenVPN فقط در نسخهٔ ویندوزی PattN پشتیبانی می‌شوند.</value>
+  </data>
 </root>

@@ -449,6 +449,12 @@ public sealed class AetherCoreManager
     public Func<string, Task>? Relay { get; set; }
 
     /// <summary>
+    /// PattN-Proton: every line the session core writes, as it comes; the OpenVPN chain reads the endpoints the core dials
+    /// from it, to route them around its tunnel.
+    /// </summary>
+    public event Action<string>? SessionOutput;
+
+    /// <summary>
     /// Raised when the session core exits on its own, never when PattN stops it. Xray, the Aether core and the system
     /// proxy's way out run together or not at all (PattNG ReloadOutcome), so CoreManager stops Xray then.
     /// </summary>
@@ -516,6 +522,7 @@ public sealed class AetherCoreManager
                 {
                     var ended = session.Saw(line);
                     RelayLine(SourceOf(AetherRole.Session), line);
+                    SessionOutput?.Invoke(line); // PattN-Proton
                     if (ended != null)
                     {
                         EndForChain(session, ended);

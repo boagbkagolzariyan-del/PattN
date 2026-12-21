@@ -71,6 +71,8 @@ public class CoreManager
         // PattN: the Aether cores' output goes to the message view, and a session core that exits on its own takes
         // Xray with it (design 2.6.4)
         AetherCoreManager.Instance.Relay = msg => UpdateFunc(false, msg);
+        // PattN-Proton: OpenVPN's output and messages go to the message view as well
+        OpenVpnChainManager.Instance.Report = UpdateFunc;
         if (!_aetherSessionWatched)
         {
             _aetherSessionWatched = true;
@@ -309,6 +311,9 @@ public class CoreManager
         _tunInterface = null;
         try
         {
+            // PattN-Proton: OpenVPN first, as it runs through the Aether core; its clean stop removes its routes
+            await OpenVpnChainManager.Instance.StopAsync();
+
             // PattN: the Aether session first, so that a reload's old core ends before Xray restarts (PattNG)
             await AetherCoreManager.Instance.StopSessionAsync();
 

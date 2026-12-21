@@ -15,6 +15,8 @@ public class SimpleViewLocator : IViewLocator
         Register<AddServerViewModel, AddServerWindow>();
         // PattN: the Aether editor (design 3.2)
         Register<AddServerAetherViewModel, AddServerAetherWindow>();
+        // PattN-Proton: the OpenVPN editor
+        Register<AddServerOpenVpnViewModel, AddServerOpenVpnWindow>();
         // PattN: the WARP keys window (design 3.4)
         Register<AetherKeysViewModel, AetherKeysWindow>();
         Register<BackupAndRestoreViewModel, BackupAndRestoreView>();

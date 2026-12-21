@@ -82,6 +82,8 @@ public static class ConfigDbHandler
             EConfigType.MASQUE => await AddMasqueServer(item),
             // PattN: the fork's Aether profiles
             EConfigType.Aether => await AddAetherServer(item),
+            // PattN-Proton: OpenVPN profiles chained through Aether
+            EConfigType.OpenVPN => await AddOpenVpnServer(item),
             _ => -1,
         };
         return ret;
@@ -1178,6 +1180,8 @@ public static class ConfigDbHandler
                        && AreEqual(o.DialMode, n.DialMode)
                        && (o.TcpUserTimeout is > 0 ? o.TcpUserTimeout : null) == (n.TcpUserTimeout is > 0 ? n.TcpUserTimeout : null)
                        && AreEqual(o.TargetStrategy, n.TargetStrategy)))
+               // PattN-Proton: two OpenVPN profiles are the same only with the same .ovpn text
+               && (o.ConfigType != EConfigType.OpenVPN || AreEqual(oProtocolExtra.OvpnConfig, nProtocolExtra.OvpnConfig))
                && (!remarks || o.Remarks == n.Remarks);
 
         static bool AreEqual(string? a, string? b)
@@ -1871,6 +1875,70 @@ public static class ConfigDbHandler
         return -1;
     }
 
+    /// <summary>PattN-Proton: .ovpn text, as one OpenVPN profile with no credentials yet.</summary>
+    private static async Task<int> AddBatchServers4OpenVpn(string strData, string subid, bool isSub)
+    {
+        if (!OvpnConfigRewriter.LooksLikeOvpn(strData))
+        {
+            return -1;
+        }
+        var item = OpenVpnProfiles.FromOvpn(strData, null, subid);
+        if (item == null)
+        {
+            return -1;
+        }
+        item.IsSub = isSub;
+        await AddOpenVpnServer(item);
+        await SaveConfig();
+        return 1;
+    }
+
+    /// <summary>
+    /// PattN-Proton: imports .ovpn files, one OpenVPN profile each, named after its file; the number imported. Files that
+    /// are not OpenVPN client profiles are skipped.
+    /// </summary>
+    public static async Task<int> AddOpenVpnFiles(IEnumerable<string> paths, string subid)
+    {
+        var count = 0;
+        foreach (var path in paths)
+        {
+            try
+            {
+                var text = await File.ReadAllTextAsync(path);
+                if (OpenVpnProfiles.FromOvpn(text, OpenVpnProfiles.RemarksOfFile(path), subid) is { } item)
+                {
+                    await AddOpenVpnServer(item);
+                    count++;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Logging.SaveLog("AddOpenVpnFiles: " + path, ex);
+            }
+        }
+        if (count > 0)
+        {
+            await SaveConfig();
+        }
+        return count;
+    }
+
+    /// <summary>
+    /// PattN-Proton: add or edit an OpenVPN profile. Its .ovpn text and the Aether profile it is chained through are in
+    /// its protocol extra, its OpenVPN username in Username and its password, protected (OpenVpnSecret), in Password.
+    /// </summary>
+    public static async Task<int> AddOpenVpnServer(ProfileItem profileItem, bool toFile = true)
+    {
+        OpenVpnProfiles.Fill(profileItem);
+        profileItem.Username = profileItem.Username.TrimEx();
+        if (!profileItem.Password.IsNullOrEmpty() && !OpenVpnSecret.IsProtected(profileItem.Password))
+        {
+            profileItem.Password = OpenVpnSecret.Protect(profileItem.Password);
+        }
+        await AddServerCommon(profileItem, toFile);
+        return 0;
+    }
+
     private static async Task<int> AddBatchServers4Wireguard(string strData, string subid, bool isSub)
     {
         if (strData.IsNullOrEmpty())
@@ -2031,6 +2099,12 @@ public static class ConfigDbHandler
         if (counter < 1)
         {
             counter = await AddBatchServersCommon(Utils.Base64Decode(strData), subid, isSub);
+        }
+
+        // PattN-Proton: an OpenVPN profile (.ovpn text) pasted as it is
+        if (counter < 1)
+        {
+            counter = await AddBatchServers4OpenVpn(strData, subid, isSub);
         }
 
         if (counter < 1)

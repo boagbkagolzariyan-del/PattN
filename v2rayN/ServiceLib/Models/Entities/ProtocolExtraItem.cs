@@ -53,6 +53,12 @@ public record ProtocolExtraItem
     public string? WarpPrivateKey { get; init; }
     public string? WarpAddress { get; init; }
 
+    // PattN-Proton: OpenVPN profile, the .ovpn text as imported and the Aether profile it is chained through: its IndexId,
+    // "direct" for none, empty for the best Aether profile at connect time. The password is in ProfileItem.Password,
+    // protected with DPAPI (OpenVpnSecret).
+    public string? OvpnConfig { get; init; }
+    public string? OvpnUpstream { get; init; }
+
     // group profile
     public string? GroupType { get; init; }
     public string? ChildItems { get; init; }

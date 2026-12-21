@@ -155,6 +155,8 @@ public partial class MainWindowViewModel : MyReactiveObject
         {
             await AddServerAsync(EConfigType.MASQUE);
         });
+        // PattN-Proton: OpenVPN profiles chained through Aether
+        InitOpenVpn();
         // PattN: "Add Aether config manually" (design 3.5)
         AddAetherServerCmd = ReactiveCommand.CreateFromTask(async () =>
         {
@@ -480,6 +482,16 @@ public partial class MainWindowViewModel : MyReactiveObject
             var addGroupServerViewModel = new AddGroupServerViewModel(item);
             ret = await AppManager.Instance.WindowDialog.ShowDialogAsync(addGroupServerViewModel);
         }
+        // PattN-Proton: an OpenVPN profile has an editor of its own, in the Windows app
+        else if (eConfigType == EConfigType.OpenVPN)
+        {
+            if (!OpenVpnChainManager.Instance.EditorAvailable)
+            {
+                NoticeManager.Instance.Enqueue(ResUI.MsgOpenVpnWindowsOnly);
+                return;
+            }
+            ret = await AppManager.Instance.WindowDialog.ShowDialogAsync(new AddServerOpenVpnViewModel(item));
+        }
         // PattN: an Aether profile has an editor of its own (design 3.1)
         else if (eConfigType == EConfigType.Aether)
         {
@@ -715,6 +727,13 @@ public partial class MainWindowViewModel : MyReactiveObject
             if (profileItem == null)
             {
                 NoticeManager.Instance.Enqueue(ResUI.CheckServerSettings);
+                return;
+            }
+            // PattN-Proton: an OpenVPN profile runs its chain, Aether then OpenVPN, instead of a configuration of its own
+            if (profileItem.ConfigType == EConfigType.OpenVPN)
+            {
+                await ReloadOpenVpnAsync(profileItem);
+                ReloadResult(false);
                 return;
             }
             var allResult = await CoreConfigContextBuilder.BuildAll(_config, profileItem);

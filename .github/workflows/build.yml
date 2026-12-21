@@ -86,9 +86,10 @@ jobs:
       if: inputs.version != ''
       shell: bash
       run: |
-        [[ "$Version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-P[0-9]+)?$ ]] || { echo "::error::release_tag must be x.y.z-P<n> (got '$Version')"; exit 1; }
+        # PattN-Proton: x.y.z-P<n> or x.y.z[-P<n>]-proton<n>
+        [[ "$Version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-P[0-9]+)?(-proton[0-9]+)?$ ]] || { echo "::error::release_tag must be x.y.z-P<n> or x.y.z-proton<n> (got '$Version')"; exit 1; }
         Base="$(sed -n 's/.*<Version>\([^<]*\)<\/Version>.*/\1/p' v2rayN/Directory.Build.props | head -n 1)"
-        [[ "${Version%%-P*}" == "$Base" ]] || { echo "::error::release_tag '$Version' must be based on upstream version $Base (Directory.Build.props), e.g. $Base-P1"; exit 1; }
+        [[ "${Version%%-*}" == "$Base" ]] || { echo "::error::release_tag '$Version' must be based on upstream version $Base (Directory.Build.props), e.g. $Base-P1"; exit 1; }
 
     - name: Install dependencies
       shell: bash

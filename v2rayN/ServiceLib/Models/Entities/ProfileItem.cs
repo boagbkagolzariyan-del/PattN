@@ -42,6 +42,12 @@ public class ProfileItem
             // PattN: an Aether profile is named by its tunnel from the outside in, as PattNG's list names it, and by the
             // endpoint it is pinned to, if any; one that scans has none. The path is the same on every listen port, so
             // the default one stands in for the setting.
+            // PattN-Proton: an OpenVPN profile is named by its first server, without a port (it has none of its own)
+            if (ConfigType == EConfigType.OpenVPN)
+            {
+                summary += $"{Remarks}({Address}, OpenVPN TCP)";
+                return summary;
+            }
             if (ConfigType == EConfigType.Aether)
             {
                 var path = AetherCore.Of(this, AetherPorts.DefaultListenPort).PathLabel();
@@ -104,6 +110,12 @@ public class ProfileItem
         if (ConfigType == EConfigType.Aether)
         {
             return true;
+        }
+
+        // PattN-Proton: an OpenVPN profile carries its servers in its .ovpn text
+        if (ConfigType == EConfigType.OpenVPN)
+        {
+            return !GetProtocolExtra().OvpnConfig.IsNullOrEmpty();
         }
 
         if (Address.IsNullOrEmpty() || Port is <= 0 or >= 65536)

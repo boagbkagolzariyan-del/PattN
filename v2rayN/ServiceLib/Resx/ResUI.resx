@@ -2829,4 +2829,130 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="TbRuleFieldAll" xml:space="preserve">
     <value>All</value>
   </data>
+  <data name="menuAddOpenVpnServer" xml:space="preserve">
+    <value>Add OpenVPN profile (Proton, chained via Aether)</value>
+  </data>
+  <data name="menuImportOpenVpnFiles" xml:space="preserve">
+    <value>Import OpenVPN .ovpn file(s)...</value>
+  </data>
+  <data name="TbOpenVpnTitle" xml:space="preserve">
+    <value>OpenVPN profile (chained through Aether)</value>
+  </data>
+  <data name="TbOpenVpnConfig" xml:space="preserve">
+    <value>OpenVPN config (.ovpn)</value>
+  </data>
+  <data name="TbOpenVpnUsername" xml:space="preserve">
+    <value>OpenVPN username</value>
+  </data>
+  <data name="TbOpenVpnPassword" xml:space="preserve">
+    <value>OpenVPN password</value>
+  </data>
+  <data name="TbOpenVpnCredentialsTip" xml:space="preserve">
+    <value>For Proton VPN use the OpenVPN / IKEv2 username and password from account.protonvpn.com (Account → OpenVPN / IKEv2 username), not your Proton login. The password is stored encrypted for this Windows user (DPAPI).</value>
+  </data>
+  <data name="TbOpenVpnUpstream" xml:space="preserve">
+    <value>Chain via (upstream)</value>
+  </data>
+  <data name="TbOpenVpnUpstreamAuto" xml:space="preserve">
+    <value>Automatic: the best Aether profile</value>
+  </data>
+  <data name="TbOpenVpnUpstreamDirect" xml:space="preserve">
+    <value>Direct (no Aether, for testing)</value>
+  </data>
+  <data name="TbOpenVpnUpstreamTip" xml:space="preserve">
+    <value>Path: PC → Aether (WARP / MASQUE) → OpenVPN over TCP → internet. UDP configs are switched to TCP port 443 automatically. OpenVPN tunnels the whole system and needs PattN to run as administrator.</value>
+  </data>
+  <data name="TbOpenVpnBrowse" xml:space="preserve">
+    <value>Load .ovpn file...</value>
+  </data>
+  <data name="TbOpenVpnInstall" xml:space="preserve">
+    <value>Install OpenVPN</value>
+  </data>
+  <data name="TbOpenVpnStatusFound" xml:space="preserve">
+    <value>OpenVPN found: {0}</value>
+  </data>
+  <data name="TbOpenVpnStatusMissing" xml:space="preserve">
+    <value>OpenVPN is not installed. Click "Install OpenVPN" to install the bundled OpenVPN (with its TAP driver; Windows asks for administrator approval).</value>
+  </data>
+  <data name="TbOpenVpnStatusNoMsi" xml:space="preserve">
+    <value>OpenVPN is not installed and no installer is bundled. Install OpenVPN 2.6 or newer from openvpn.net.</value>
+  </data>
+  <data name="MsgOpenVpnNotInstalled" xml:space="preserve">
+    <value>OpenVPN is not installed. Open the OpenVPN profile and click "Install OpenVPN".</value>
+  </data>
+  <data name="MsgOpenVpnNoCredentials" xml:space="preserve">
+    <value>Enter the OpenVPN username and password in the OpenVPN profile (from account.protonvpn.com).</value>
+  </data>
+  <data name="MsgOpenVpnNoConfig" xml:space="preserve">
+    <value>The OpenVPN profile has no .ovpn config.</value>
+  </data>
+  <data name="MsgOpenVpnInvalidConfig" xml:space="preserve">
+    <value>This is not an OpenVPN client profile (it has no 'remote' line).</value>
+  </data>
+  <data name="MsgOpenVpnUdpToTcp" xml:space="preserve">
+    <value>Warning: the .ovpn profile is UDP-only; it was switched to TCP port 443 on the same servers (Proton's servers accept it). The chain through Aether carries TCP only.</value>
+  </data>
+  <data name="MsgOpenVpnStarting" xml:space="preserve">
+    <value>OpenVPN starting: servers {0}, through {1}</value>
+  </data>
+  <data name="MsgOpenVpnAuthFailed" xml:space="preserve">
+    <value>OpenVPN: authentication failed (AUTH_FAILED). Check the OpenVPN / IKEv2 username and password from account.protonvpn.com.</value>
+  </data>
+  <data name="MsgOpenVpnTimeout" xml:space="preserve">
+    <value>OpenVPN did not connect within 2 minutes; see the log above.</value>
+  </data>
+  <data name="MsgOpenVpnExited" xml:space="preserve">
+    <value>OpenVPN exited before connecting; see the log above.</value>
+  </data>
+  <data name="MsgOpenVpnConnected" xml:space="preserve">
+    <value>OpenVPN connected. Exit IP: {0}</value>
+  </data>
+  <data name="MsgOpenVpnConnectedNoIp" xml:space="preserve">
+    <value>OpenVPN connected (the exit IP could not be read).</value>
+  </data>
+  <data name="MsgOpenVpnDropped" xml:space="preserve">
+    <value>OpenVPN stopped unexpectedly.</value>
+  </data>
+  <data name="MsgOpenVpnStopped" xml:space="preserve">
+    <value>OpenVPN stopped.</value>
+  </data>
+  <data name="MsgOpenVpnNeedsAdmin" xml:space="preserve">
+    <value>An OpenVPN profile changes the system's routes, so PattN must run as administrator. Restart PattN as administrator now?</value>
+  </data>
+  <data name="MsgOpenVpnNeedsAdminNoUi" xml:space="preserve">
+    <value>An OpenVPN profile needs PattN to run as administrator. Use "Restart as administrator".</value>
+  </data>
+  <data name="MsgOpenVpnInstallAsk" xml:space="preserve">
+    <value>OpenVPN is not installed. Install the bundled OpenVPN ({0}) with its TAP driver now?</value>
+  </data>
+  <data name="MsgOpenVpnInstallFailed" xml:space="preserve">
+    <value>OpenVPN install failed (msiexec code {0}).</value>
+  </data>
+  <data name="MsgOpenVpnInstalled" xml:space="preserve">
+    <value>OpenVPN installed: {0}</value>
+  </data>
+  <data name="MsgOpenVpnTunOff" xml:space="preserve">
+    <value>TUN mode was turned off: an OpenVPN profile tunnels the whole system itself, and the two cannot run together.</value>
+  </data>
+  <data name="MsgOpenVpnNoAether" xml:space="preserve">
+    <value>There is no Aether profile to chain through. Add an Aether profile, or choose "Direct" in the OpenVPN profile.</value>
+  </data>
+  <data name="MsgOpenVpnAetherFailed" xml:space="preserve">
+    <value>The Aether profile "{0}" did not connect, so OpenVPN was not started.</value>
+  </data>
+  <data name="MsgOpenVpnChainVia" xml:space="preserve">
+    <value>Chaining OpenVPN through the Aether profile "{0}" (local SOCKS 127.0.0.1:{1})</value>
+  </data>
+  <data name="MsgOpenVpnStartingAether" xml:space="preserve">
+    <value>Starting the Aether profile "{0}" for the OpenVPN chain...</value>
+  </data>
+  <data name="MsgOpenVpnSysProxyOff" xml:space="preserve">
+    <value>The system proxy is not set while an OpenVPN profile runs: OpenVPN already carries all traffic.</value>
+  </data>
+  <data name="MsgOpenVpnImported" xml:space="preserve">
+    <value>{0} OpenVPN profile(s) imported. Open each one to enter the OpenVPN username and password.</value>
+  </data>
+  <data name="MsgOpenVpnWindowsOnly" xml:space="preserve">
+    <value>OpenVPN profiles are supported in the Windows build of PattN only.</value>
+  </data>
 </root>

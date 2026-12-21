@@ -396,10 +396,10 @@ public static class ConfigTextHandler
         // PattN: an Aether profile is usable without a port: its core scans for an endpoint when none is pinned
         if (lstProfile.Count > 0)
         {
-            return await SetDefaultServerIndex(lstProfile.FirstOrDefault(t => t.Port > 0 || t.ConfigType == EConfigType.Aether)?.IndexId);
+            return await SetDefaultServerIndex(lstProfile.FirstOrDefault(t => t.Port > 0 || t.ConfigType == EConfigType.Aether || t.ConfigType == EConfigType.OpenVPN)?.IndexId);
         }
 
-        var item = await SQLiteHelper.Instance.TableAsync<ProfileItem>().FirstOrDefaultAsync(t => t.Port > 0 || t.ConfigType == EConfigType.Aether);
+        var item = await SQLiteHelper.Instance.TableAsync<ProfileItem>().FirstOrDefaultAsync(t => t.Port > 0 || t.ConfigType == EConfigType.Aether || t.ConfigType == EConfigType.OpenVPN);
         return await SetDefaultServerIndex(item?.IndexId);
     }
 

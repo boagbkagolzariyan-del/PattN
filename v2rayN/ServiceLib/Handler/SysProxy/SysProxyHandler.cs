@@ -9,6 +9,10 @@ public static class SysProxyHandler
     {
         var type = config.SystemProxyItem.SysProxyType;
 
+        // PattN-Proton: no system proxy while an OpenVPN profile runs: OpenVPN carries all traffic, and the proxy would send
+        // it around the OpenVPN server through the Aether core alone
+        forceDisable |= OpenVpnChainManager.Instance.IsActive;
+
         if (forceDisable && type != ESysProxyType.Unchanged)
         {
             type = ESysProxyType.ForcedClear;

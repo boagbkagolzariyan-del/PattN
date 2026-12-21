@@ -42,6 +42,9 @@ public partial class App
         }
 
         AppManager.Instance.WindowDialog = new WindowDialog();
+        // PattN-Proton: OpenVPN profiles have their editor here, and ask the user through a message box
+        OpenVpnChainManager.Instance.EditorAvailable = true;
+        OpenVpnChainManager.Instance.Confirm = msg => Current.Dispatcher.InvokeAsync(() => UI.ShowYesNo(msg) == MessageBoxResult.Yes).Task;
 
         AppManager.Instance.InitComponents();
 

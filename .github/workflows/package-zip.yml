@@ -15,7 +15,7 @@ on:
         default: false
     secrets:
       GPG_PRIVATE_KEY:
-        required: true
+        required: false
 
 permissions:
   contents: write
@@ -111,6 +111,12 @@ jobs:
     - name: Bundle patterniha/Aether and Psiphon's server list
       run: |
         bash scripts/package-aether.sh "$Target-$Arch" "PattN-$Target-$Arch/bin"
+
+    # PattN-Proton: the official OpenVPN installer, for OpenVPN profiles chained through Aether (Windows only)
+    - name: Bundle the OpenVPN installer
+      if: env.Target == 'windows'
+      run: |
+        bash scripts/package-openvpn.sh "$Target-$Arch" "PattN-$Target-$Arch/bin"
 
     - name: Bundle FDeghy geo files and Iran rule-sets
       run: |

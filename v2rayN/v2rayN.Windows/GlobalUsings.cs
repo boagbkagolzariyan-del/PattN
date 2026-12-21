@@ -33,6 +33,7 @@ global using ServiceLib.Models.CoreConfigs;
 global using ServiceLib.Models.Configs;
 global using ServiceLib.Models.Dto;
 global using ServiceLib.Models.Entities;
+global using ServiceLib.OpenVpn;
 global using ServiceLib.Resx;
 global using ServiceLib.ViewModels;
 global using v2rayN.Common;

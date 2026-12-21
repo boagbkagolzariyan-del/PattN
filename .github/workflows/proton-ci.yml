@@ -1,0 +1,132 @@
+name: PattN-Proton CI (OpenVPN through Aether)
+
+# PattN-Proton: the tests of OpenVPN profiles chained through Aether.
+#   unit:        every ServiceLib test, the .ovpn rewriter's among them (ServiceLib.Tests/OpenVpn).
+#   windows-e2e: publishes PattN for win-x64 and lays it out as the release zip does (bin/aether, bin/xray, geo files,
+#                bin/openvpn with the OpenVPN MSI), then
+#                - the UI test drives the published PattN.exe (Persian, then English): Servers -> Add OpenVPN profile, the
+#                  editor's fields and their readability, the one-click OpenVPN install, saving a profile; screenshots;
+#                - the chain test runs PattN's own chain code end to end: WARP MASQUE keys -> an Aether profile started by
+#                  CoreManager -> OpenVPN through its SOCKS to Proton with dummy credentials -> AUTH_FAILED.
+
+on:
+  push:
+    branches:
+      - my-releases
+    paths:
+      - 'v2rayN/**'
+      - 'scripts/package-openvpn.sh'
+      - '.github/workflows/proton-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: '10.x'
+        dotnet-quality: 'ga'
+
+    - name: ServiceLib tests (OpenVPN rewriter included)
+      run: dotnet test --project ./v2rayN/ServiceLib.Tests -c Release --results-directory ./TestResults -- --report-trx
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: unit-test-results
+        path: TestResults/
+
+  windows-e2e:
+    runs-on: windows-latest
+    env:
+      PKG: pkg/PattN-windows-64
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        submodules: 'recursive'
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Publish PattN (win-x64, as build.yml does)
+      shell: bash
+      working-directory: ./v2rayN
+      run: dotnet publish ./v2rayN.Windows/v2rayN.Windows.csproj -c Release -r win-x64 -p:SelfContained=true -p:EnableWindowsTargeting=true -o ../$PKG
+
+    - name: Bundle bin as package-zip.yml does (Aether, Xray, geo files, OpenVPN MSI)
+      shell: bash
+      run: |
+        set -euo pipefail
+        bash scripts/package-aether.sh windows-64 "$PKG/bin"
+        curl -fsSL --retry 3 -o xray.zip "https://github.com/patterniha/Xray-core/releases/latest/download/Xray-windows-64.zip"
+        7z x -y -oxray-core xray.zip > /dev/null
+        mkdir -p "$PKG/bin/xray"
+        cp -f xray-core/xray* "$PKG/bin/xray/"
+        curl -fsSL --retry 3 -o "$PKG/bin/geosite.dat" "https://github.com/FDeghy/Iran-v2ray-rules/releases/latest/download/geosite.dat"
+        curl -fsSL --retry 3 -o "$PKG/bin/geoip.dat" "https://github.com/FDeghy/Iran-v2ray-rules/releases/latest/download/geoip.dat"
+        bash scripts/package-openvpn.sh windows-64 "$PKG/bin"
+        ls -R "$PKG/bin" | head -50
+
+    - name: Build the UI test and the chain test
+      shell: bash
+      working-directory: ./v2rayN
+      run: |
+        dotnet build ./PattN.UiTest/PattN.UiTest.csproj -c Release -o ../uitest
+        dotnet build ./PattN.ChainTest/PattN.ChainTest.csproj -c Release -o ../chaintest
+
+    - name: UI test (Persian, with the one-click OpenVPN install)
+      shell: pwsh
+      run: |
+        ./uitest/PattN.UiTest.exe "$env:PKG/PattN.exe" screens fa install
+        if ($LASTEXITCODE -ne 0) { throw "UI test (fa) failed" }
+
+    - name: UI test (English)
+      shell: pwsh
+      run: |
+        ./uitest/PattN.UiTest.exe "$env:PKG/PattN.exe" screens en
+        if ($LASTEXITCODE -ne 0) { throw "UI test (en) failed" }
+
+    - name: Upload screenshots
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: ui-screenshots
+        path: screens/
+
+    - name: OpenVPN present (the UI test installed it; silent MSI install otherwise)
+      shell: pwsh
+      run: |
+        $exe = (Get-ItemProperty HKLM:\SOFTWARE\OpenVPN -ErrorAction SilentlyContinue).exe_path
+        if (-not $exe -or -not (Test-Path $exe)) {
+          $msi = Get-ChildItem "$env:PKG/bin/openvpn" -Filter *.msi | Select-Object -First 1
+          $p = Start-Process msiexec.exe -ArgumentList "/i `"$($msi.FullName)`" ADDLOCAL=OpenVPN,OpenVPN.Service,Drivers,Drivers.TAPWindows6,Drivers.OvpnDco /qn /norestart" -Wait -PassThru
+          Write-Host "msiexec exit $($p.ExitCode)"
+          $exe = (Get-ItemProperty HKLM:\SOFTWARE\OpenVPN).exe_path
+        }
+        & $exe --version | Select-Object -First 1
+
+    - name: Chain test (PattN's Aether -> OpenVPN chain to Proton, dummy credentials -> AUTH_FAILED)
+      shell: pwsh
+      run: |
+        Copy-Item -Recurse -Force "$env:PKG/bin" chaintest/bin
+        Invoke-WebRequest https://raw.githubusercontent.com/haugene/vpn-configs-contrib/main/openvpn/protonvpn/nl.protonvpn.tcp.ovpn -OutFile proton-nl.ovpn -UseBasicParsing
+        $ok = $false
+        foreach ($attempt in 1..2) {
+          ./chaintest/PattN.ChainTest.exe live proton-nl.ovpn h2
+          if ($LASTEXITCODE -eq 0) { $ok = $true; break }
+          Write-Host "attempt $attempt failed, retrying once"
+          Start-Sleep -Seconds 10
+        }
+        if (-not $ok) { throw "chain test failed" }
