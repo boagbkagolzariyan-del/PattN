@@ -10,7 +10,7 @@
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     Title="{x:Static resx:ResUI.TbOpenVpnTitle}"
     Width="820"
-    Height="760"
+    Height="700"
     AutomationProperties.AutomationId="AddServerOpenVpnWindow"
     x:TypeArguments="vms:AddServerOpenVpnViewModel"
     ShowInTaskbar="False"
@@ -101,6 +101,7 @@
                     Grid.Column="1"
                     Margin="{StaticResource Margin4}"
                     AutomationProperties.Name="{x:Static resx:ResUI.TbOpenVpnUpstream}"
+                    DisplayMemberPath="Label"
                     MaxDropDownHeight="600"
                     Style="{StaticResource MyOutlinedTextComboBox}" />
                 <TextBlock

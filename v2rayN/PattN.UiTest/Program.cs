@@ -98,17 +98,19 @@ internal static class Program
             Check(importItem?.Name == R("menuImportOpenVpnFiles"), $"import item text is '{R("menuImportOpenVpnFiles")}' (got '{importItem?.Name}')");
             if (addItem != null)
             {
-                // The Servers menu is taller than a 1024x768 screen: its last items are scrolled to, as a user would.
-                try
+                // The Servers menu is taller than a 1024x768 screen: its last items are reached with the keyboard, as a user
+                // would (Up from the top wraps to the last item, Import, then Add OpenVPN profile above it).
+                if (InkPixels(addItem).Ink < 15)
                 {
-                    if (addItem.Patterns.ScrollItem.IsSupported)
-                    {
-                        addItem.Patterns.ScrollItem.Pattern.ScrollIntoView();
-                    }
+                    Keyboard.Press(VirtualKeyShort.UP);
+                    Thread.Sleep(300);
+                    Keyboard.Press(VirtualKeyShort.UP);
                 }
-                catch (Exception ex)
+                if (InkPixels(addItem).Ink < 15)
                 {
-                    Console.WriteLine("  info  ScrollIntoView: " + ex.Message);
+                    Keyboard.Press(VirtualKeyShort.END);
+                    Thread.Sleep(300);
+                    Keyboard.Press(VirtualKeyShort.UP);
                 }
                 Thread.Sleep(600);
                 Shot(automation.GetDesktop(), Path.Combine(outDir, $"{_lang}-2-servers-menu.png"), win.BoundingRectangle);
@@ -205,6 +207,12 @@ internal static class Program
                     $"chain-via choices include Automatic and Direct: {string.Join(" | ", items)}");
                 Check(combo.SelectedItem?.Name == R("TbOpenVpnUpstreamAuto") || combo.Patterns.Value.PatternOrDefault?.Value.ValueOrDefault == R("TbOpenVpnUpstreamAuto"),
                     $"Automatic is chosen by default (got '{combo.SelectedItem?.Name}')");
+                Thread.Sleep(500);
+                // What the closed box shows, not just what UI Automation says is selected: its text must be drawn.
+                var r = combo.BoundingRectangle;
+                var inner = new Rectangle(r.X + 40, r.Y + 8, Math.Max(10, r.Width - 80), Math.Max(4, r.Height - 16));
+                var shown = InkPixels(inner);
+                Check(shown >= 40, $"the chain-via box shows the chosen item's text ({shown} contrast pixels inside the box)");
             }
 
             // 3. fill in and save
@@ -324,10 +332,21 @@ internal static class Program
     /// The pixels whose luminance differs strongly from the element's dominant (background) colour: the visible strokes of
     /// its text. Text the colour of its background gives about none.
     /// </summary>
+    private static int InkPixels(Rectangle area)
+    {
+        using var img = Capture.Rectangle(area);
+        return Ink(img.Bitmap).Ink;
+    }
+
     private static (int Ink, double BgLum) InkPixels(AutomationElement e)
     {
         using var img = Capture.Element(e);
-        var bmp = img.Bitmap;
+        return Ink(img.Bitmap);
+    }
+
+    private static (int Ink, double BgLum) Ink(Bitmap source)
+    {
+        var bmp = source;
         static double Lum(Color c) => 0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B;
         var hist = new Dictionary<int, int>();
         var lums = new List<double>(bmp.Width * bmp.Height);
