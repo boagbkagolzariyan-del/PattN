@@ -98,6 +98,19 @@ internal static class Program
             Check(importItem?.Name == R("menuImportOpenVpnFiles"), $"import item text is '{R("menuImportOpenVpnFiles")}' (got '{importItem?.Name}')");
             if (addItem != null)
             {
+                // The Servers menu is taller than a 1024x768 screen: its last items are scrolled to, as a user would.
+                try
+                {
+                    if (addItem.Patterns.ScrollItem.IsSupported)
+                    {
+                        addItem.Patterns.ScrollItem.Pattern.ScrollIntoView();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("  info  ScrollIntoView: " + ex.Message);
+                }
+                Thread.Sleep(600);
                 Shot(automation.GetDesktop(), Path.Combine(outDir, $"{_lang}-2-servers-menu.png"), win.BoundingRectangle);
                 var (ink, _) = InkPixels(addItem);
                 Check(ink >= 15, $"menu item text readable ({ink} contrast pixels)");
@@ -106,7 +119,14 @@ internal static class Program
             {
                 return Finish();
             }
-            addItem.Click();
+            if (addItem.Patterns.Invoke.IsSupported)
+            {
+                addItem.Patterns.Invoke.Pattern.Invoke();
+            }
+            else
+            {
+                addItem.Click();
+            }
 
             // 2. the OpenVPN editor
             var dlg = Retry(() => win.ModalWindows.FirstOrDefault() ?? FindAnywhere(automation, win, "AddServerOpenVpnWindow")?.AsWindow(), TimeSpan.FromSeconds(20));
